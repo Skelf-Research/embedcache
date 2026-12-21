@@ -231,4 +231,4 @@ Built by [Skelf Research](https://skelfresearch.com) with [FastEmbed](https://gi
 
 **Related projects:** [memista](https://memista.skelfresearch.com) (vector search for Rust) · [polymathy](https://polymathy.skelfresearch.com) (answer-engine service) · [slorg](https://slorg.skelfresearch.com) (search that thinks first)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the GNU GPL-3.0 License. © Skelf Research Limited.</sub>
