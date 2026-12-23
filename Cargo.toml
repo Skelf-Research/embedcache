@@ -9,7 +9,7 @@ keywords = ["embedding", "cache", "nlp", "vector", "search"]
 categories = ["web-programming::http-server", "science"]
 documentation = "https://docs.skelfresearch.com/embedcache/"
 homepage = "https://skelfresearch.com"
-authors = ["Dipankar Sarkar <me@dipankar.name>"]
+authors = ["Dipankar Sarkar <25072+dipankar@users.noreply.github.com>"]
 readme = "README.md"
 
 [lib]
