@@ -48,6 +48,12 @@ ENABLED_MODELS=AllMiniLML6V2,BGESmallENV15
 |----------|---------|-------------|
 | `ENABLED_MODELS` | `AllMiniLML6V2` | Comma-separated list of enabled embedding models |
 
+### URL Fetching
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `ALLOW_PRIVATE_URLS` | `false` | Allow `/v1/process` to fetch hosts that resolve to private, loopback or link-local addresses. Only `http`/`https` URLs are fetched; responses are capped at 10 MiB, 5 redirects and 30 seconds. |
+
 ### LLM Settings (Optional)
 
 These settings enable LLM-based chunking strategies.
@@ -55,7 +61,7 @@ These settings enable LLM-based chunking strategies.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `LLM_PROVIDER` | (none) | LLM provider: `ollama`, `openai`, `anthropic` |
-| `LLM_MODEL` | `llama3` | Model name to use |
+| `LLM_MODEL` | `llama3` (`claude-opus-5-5` for `anthropic`) | Model name to use |
 | `LLM_BASE_URL` | (varies) | API base URL |
 | `LLM_API_KEY` | (none) | API key (required for OpenAI/Anthropic) |
 | `LLM_TIMEOUT` | `60` | Request timeout in seconds |
