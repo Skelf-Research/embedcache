@@ -58,11 +58,13 @@ LLM_TIMEOUT=60
 ```bash
 # .env file
 LLM_PROVIDER=anthropic
-LLM_MODEL=claude-3-haiku-20240307
+LLM_MODEL=claude-opus-5-5
 LLM_API_KEY=sk-ant-your-api-key-here
 LLM_BASE_URL=https://api.anthropic.com/v1
 LLM_TIMEOUT=60
 ```
+
+The Anthropic provider calls the Anthropic Messages API (`/v1/messages`) with an `x-api-key` header; `LLM_BASE_URL` defaults to `https://api.anthropic.com/v1`.
 
 ## Using LLM Chunking
 
