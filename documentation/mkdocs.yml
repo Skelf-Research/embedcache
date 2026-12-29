@@ -51,7 +51,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/skelfresearch/embedcache
+      link: https://github.com/Skelf-Research/embedcache
 
 extra_css:
   - assets/stylesheets/extra.css

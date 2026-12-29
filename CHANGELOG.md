@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Documentation site: sidebar navigation and corrected links to the Skelf Research project pages.
 
+### Fixed
+
+- `Cargo.toml` repository link points to github.com/Skelf-Research/embedcache (#33)
+
 ## [0.1.1] - 2026-01-26
 
 ### Fixed
