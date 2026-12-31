@@ -35,7 +35,7 @@ use apistos::app::{BuildConfig, OpenApiWrapper};
 use apistos::web::{get, post, resource, scope};
 use apistos::{info::Info, server::Server, spec::Spec};
 use apistos::{RapidocConfig, RedocConfig, ScalarConfig, SwaggerUIConfig};
-use dotenv::dotenv;
+use dotenvy::dotenv;
 
 use embedcache::{
     embed_text, initialize_chunkers, initialize_db_pool, initialize_models,
