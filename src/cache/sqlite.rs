@@ -2,7 +2,7 @@
 
 use anyhow::Result;
 use async_sqlite::rusqlite::Error;
-use async_sqlite::{JournalMode, Pool, PoolBuilder};
+use async_sqlite::{ClientBuilder, JournalMode, Pool, PoolBuilder};
 
 use crate::config::ServerConfig;
 use crate::models::ProcessedContent;
@@ -11,14 +11,29 @@ use crate::models::ProcessedContent;
 ///
 /// This function creates and initializes the database connection pool.
 pub async fn initialize_db_pool(config: &ServerConfig) -> Result<Pool> {
+    let journal_mode = match config.db_journal_mode.to_lowercase().as_str() {
+        "wal" => JournalMode::Wal,
+        "truncate" => JournalMode::Truncate,
+        "persist" => JournalMode::Persist,
+        _ => JournalMode::Wal,
+    };
+
+    // Set the journal mode on a single connection first. The pool opens its
+    // connections in parallel, and on a new database file they race to
+    // switch the journal mode and fail with "database is locked".
+    ClientBuilder::new()
+        .path(&config.db_path)
+        .journal_mode(journal_mode)
+        .open()
+        .await
+        .expect("Failed to open database")
+        .close()
+        .await
+        .expect("Failed to close database");
+
     let db_pool = PoolBuilder::new()
         .path(&config.db_path)
-        .journal_mode(match config.db_journal_mode.to_lowercase().as_str() {
-            "wal" => JournalMode::Wal,
-            "truncate" => JournalMode::Truncate,
-            "persist" => JournalMode::Persist,
-            _ => JournalMode::Wal,
-        })
+        .journal_mode(journal_mode)
         .open()
         .await
         .expect("Failed to create database pool");
