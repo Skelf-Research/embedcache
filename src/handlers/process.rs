@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use crate::cache::{cache_result, get_from_cache};
 use crate::embedding::{Embedder, FastEmbedder};
 use crate::models::{get_default_config, AppState, InputData, ProcessedContent};
-use crate::utils::{fetch_content, generate_hash};
+use crate::utils::{fetch_content, generate_hash, validate_url, UrlNotAllowed};
 
 /// Process a URL and return processed content
 ///
@@ -17,6 +17,8 @@ pub async fn process_url(
     input: web::Json<InputData>,
     data: web::Data<AppState>,
 ) -> Result<HttpResponse, actix_web::Error> {
+    validate_url(&input.url).map_err(actix_web::error::ErrorBadRequest)?;
+
     let config = input.config.clone().unwrap_or_else(get_default_config);
     let hash = generate_hash(&input.url, &config);
 
@@ -26,9 +28,13 @@ pub async fn process_url(
     }
 
     // Fetch content
-    let content = fetch_content(input.url.clone())
-        .await
-        .map_err(actix_web::error::ErrorInternalServerError)?;
+    let content = fetch_content(input.url.clone()).await.map_err(|e| {
+        if e.is::<UrlNotAllowed>() {
+            actix_web::error::ErrorBadRequest(e)
+        } else {
+            actix_web::error::ErrorInternalServerError(e)
+        }
+    })?;
 
     if content == "Failed to scrape content" {
         let processed_content = ProcessedContent {

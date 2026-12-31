@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Documentation site: sidebar navigation and corrected links to the Skelf Research project pages.
+- `/v1/process` only fetches `http` and `https` URLs whose host resolves to public addresses. Private, loopback and link-local addresses are refused with `400 Bad Request` unless `ALLOW_PRIVATE_URLS=true` is set. Fetches follow at most 5 redirects (each checked), time out after 30 seconds and are capped at 10 MiB.
+- When `LLM_MODEL` is unset and `LLM_PROVIDER=anthropic`, the default model is `claude-opus-5-5`.
+
+### Fixed
+
+- `LLM_PROVIDER=anthropic` now calls the Anthropic Messages API (`https://api.anthropic.com/v1/messages` by default, `x-api-key` header) instead of the OpenAI-compatible client.
 
 ## [0.1.1] - 2026-01-26
 
