@@ -18,7 +18,7 @@ To build from source:
 
 ```bash
 # Clone the repository
-git clone https://github.com/skelfresearch/embedcache.git
+git clone https://github.com/Skelf-Research/embedcache.git
 cd embedcache
 
 # Build in release mode

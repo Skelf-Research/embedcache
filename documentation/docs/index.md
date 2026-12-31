@@ -62,4 +62,4 @@ Ready to get started? Check out the [Installation Guide](getting-started/install
 
 ## License
 
-EmbedCache is released under the GPL-3.0 license. See the [LICENSE](https://github.com/skelfresearch/embedcache/blob/main/LICENSE) file for details.
+EmbedCache is released under the GPL-3.0 license. See the [LICENSE](https://github.com/Skelf-Research/embedcache/blob/main/LICENSE) file for details.

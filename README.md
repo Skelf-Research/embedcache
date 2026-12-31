@@ -193,7 +193,7 @@ src/
 ## Contributing
 
 ```bash
-git clone https://github.com/skelfresearch/embedcache
+git clone https://github.com/Skelf-Research/embedcache
 cd embedcache
 cargo build
 cargo test
@@ -213,7 +213,7 @@ GPL-3.0. See [LICENSE](LICENSE).
 
 ## Links
 
-- [GitHub](https://github.com/skelfresearch/embedcache)
+- [GitHub](https://github.com/Skelf-Research/embedcache)
 - [Crates.io](https://crates.io/crates/embedcache)
 - [Documentation](https://docs.skelfresearch.com/embedcache/)
 

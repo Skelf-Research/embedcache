@@ -32,7 +32,7 @@ docker logs -f embedcache
 
 If you can't resolve your issue:
 
-1. Check the [GitHub Issues](https://github.com/skelfresearch/embedcache/issues)
+1. Check the [GitHub Issues](https://github.com/Skelf-Research/embedcache/issues)
 2. Search for similar problems
 3. Create a new issue with:
    - EmbedCache version

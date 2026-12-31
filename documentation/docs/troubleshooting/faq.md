@@ -159,5 +159,3 @@ Yes! Implement the `Embedder` trait. See [Custom Embedders](../advanced/custom-e
 1. Fork the repository
 2. Create a feature branch
 3. Submit a pull request
-
-See the [Contributing Guidelines](https://github.com/skelfresearch/embedcache/blob/main/CONTRIBUTING.md).
